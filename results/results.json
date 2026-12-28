@@ -1,0 +1,168 @@
+{
+  "e1_strategies": {
+    "passive": {
+      "killed_m3_per_ha": 233.17700308439575,
+      "killed_ci": 23.55976207349625,
+      "npv": 69471.11371894418,
+      "npv_ci": 21314.670379834784,
+      "share_of_attainable_gain": 0.0,
+      "paired_gain_over_passive": 0.0,
+      "paired_gain_ci": 0.0,
+      "distinguishable_from_passive": false
+    },
+    "satisficer": {
+      "killed_m3_per_ha": 226.30212155837754,
+      "killed_ci": 25.31175154511559,
+      "npv": 76531.1932985396,
+      "npv_ci": 22343.65389541713,
+      "share_of_attainable_gain": 0.05485398439645957,
+      "paired_gain_over_passive": 7060.079579595422,
+      "paired_gain_ci": 2132.8989885719166,
+      "distinguishable_from_passive": true
+    },
+    "risk_averse": {
+      "killed_m3_per_ha": 158.21363416174952,
+      "killed_ci": 35.94786678107336,
+      "npv": 140329.07281613446,
+      "npv_ci": 26196.686152530692,
+      "share_of_attainable_gain": 0.5505378995890842,
+      "paired_gain_over_passive": 70857.95909719031,
+      "paired_gain_ci": 16661.530834003697,
+      "distinguishable_from_passive": true
+    },
+    "optimiser": {
+      "killed_m3_per_ha": 69.02874256626167,
+      "killed_ci": 26.6832089418162,
+      "npv": 198177.89149042536,
+      "npv_ci": 17883.995970159755,
+      "share_of_attainable_gain": 1.0,
+      "paired_gain_over_passive": 128706.7777714812,
+      "paired_gain_ci": 17494.938609822842,
+      "distinguishable_from_passive": true
+    }
+  },
+  "e2_externality": [
+    {
+      "share_active": 0.0,
+      "npv_per_ha_active": null,
+      "npv_per_ha_passive": 1929.75315885956,
+      "killed_per_ha_active": null,
+      "killed_per_ha_passive": 233.17700308439575
+    },
+    {
+      "share_active": 0.2,
+      "npv_per_ha_active": 3991.878067135163,
+      "npv_per_ha_passive": 2052.292551848477,
+      "killed_per_ha_active": 169.7776539407915,
+      "killed_per_ha_passive": 224.24439270642824
+    },
+    {
+      "share_active": 0.4,
+      "npv_per_ha_active": 4269.983032047527,
+      "npv_per_ha_passive": 2219.2513097574465,
+      "killed_per_ha_active": 149.5552974735837,
+      "killed_per_ha_passive": 214.21168035995356
+    },
+    {
+      "share_active": 0.6,
+      "npv_per_ha_active": 4627.377082595802,
+      "npv_per_ha_passive": 2630.2713049523536,
+      "killed_per_ha_active": 125.38885862704414,
+      "killed_per_ha_passive": 191.8032316389796
+    },
+    {
+      "share_active": 0.8,
+      "npv_per_ha_active": 5051.034327813399,
+      "npv_per_ha_passive": 2487.635834055294,
+      "killed_per_ha_active": 99.4961794815697,
+      "killed_per_ha_passive": 192.8630525258133
+    },
+    {
+      "share_active": 1.0,
+      "npv_per_ha_active": 5504.941430289594,
+      "npv_per_ha_passive": null,
+      "killed_per_ha_active": 69.02874256626167,
+      "killed_per_ha_passive": null
+    }
+  ],
+  "e3_scale": {
+    "isolated_1ha:passive": {
+      "killed_m3_per_ha": 115.12093186396423,
+      "npv_per_ha": 2512.542270743494
+    },
+    "isolated_1ha:optimiser": {
+      "killed_m3_per_ha": 21.402093692229226,
+      "npv_per_ha": 5900.429763051931
+    },
+    "landscape_36ha:passive": {
+      "killed_m3_per_ha": 233.17700308439575,
+      "npv_per_ha": 1929.7531588595602
+    },
+    "landscape_36ha:optimiser": {
+      "killed_m3_per_ha": 69.02874256626167,
+      "npv_per_ha": 5504.941430289593
+    }
+  },
+  "e4_cascade": {
+    "neither": {
+      "killed_m3_per_ha": 0.0,
+      "npv": 272946.7523514148
+    },
+    "storm_only": {
+      "killed_m3_per_ha": 2.182599449803589,
+      "npv": 233413.28004654776
+    },
+    "drought_only": {
+      "killed_m3_per_ha": 129.38441615572222,
+      "npv": 165641.46795997632
+    },
+    "both": {
+      "killed_m3_per_ha": 233.17700308439575,
+      "npv": 69471.11371894418
+    },
+    "_interaction": {
+      "effect_of_storm_alone": 2.182599449803589,
+      "effect_of_drought_alone": 129.38441615572222,
+      "sum_if_independent": 131.5670156055258,
+      "effect_together": 233.17700308439575,
+      "superadditivity_ratio": 1.7723059386216127
+    }
+  },
+  "e5_attention": [
+    {
+      "attention_parcels_per_year": 1,
+      "killed_m3_per_ha": 226.30212155837754,
+      "npv": 76531.1932985396
+    },
+    {
+      "attention_parcels_per_year": 2,
+      "killed_m3_per_ha": 219.6461929381378,
+      "npv": 83074.88497808008
+    },
+    {
+      "attention_parcels_per_year": 3,
+      "killed_m3_per_ha": 212.00921681637018,
+      "npv": 90028.03006274247
+    },
+    {
+      "attention_parcels_per_year": 5,
+      "killed_m3_per_ha": 195.36246927282127,
+      "npv": 103994.34235373967
+    },
+    {
+      "attention_parcels_per_year": 8,
+      "killed_m3_per_ha": 183.34705738299974,
+      "npv": 115152.12848199865
+    },
+    {
+      "attention_parcels_per_year": 12,
+      "killed_m3_per_ha": 177.3159147679421,
+      "npv": 121191.23022165691
+    },
+    {
+      "attention_parcels_per_year": 36,
+      "killed_m3_per_ha": 167.1595060664184,
+      "npv": 131578.2254148601
+    }
+  ]
+}
