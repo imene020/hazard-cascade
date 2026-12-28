@@ -135,3 +135,24 @@ def test_isolated_stand_sees_less_mortality_than_a_landscape():
     one = run(Params(grid=1), passive, seed=5)
     many = run(Params(grid=6), passive, seed=5)
     assert one["killed_total"] / 1 < many["killed_total"] / 36
+
+
+def test_neighbour_mean_does_not_wrap_around_the_edges():
+    """The validation regression must not treat opposite edges of the country as neighbours."""
+    from validation.validate import neighbour_mean
+    x = np.zeros((4, 4)); x[0, 0] = 1.0
+    valid = np.ones((4, 4), dtype=bool)
+    nb = neighbour_mean(x, valid)
+    assert nb[3, 3] == 0.0 and nb[0, 3] == 0.0 and nb[3, 0] == 0.0
+    assert nb[1, 1] > 0.0
+
+
+def test_ols_recovers_known_coefficients():
+    from validation.validate import ols
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(500, 2))
+    beta_true = np.array([1.5, -0.4])
+    y = X @ beta_true + rng.normal(0, 0.05, 500)
+    beta, se, r2 = ols(X, y)
+    assert np.allclose(beta, beta_true, atol=0.02)
+    assert r2 > 0.98 and np.all(se > 0)

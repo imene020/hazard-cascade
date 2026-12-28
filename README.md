@@ -1,6 +1,6 @@
 # hazard-cascade
 
-**A multi-hazard forest agent-based model: drought, windstorm and bark beetle, with owners who decide. Four results, one of which says that a single-stand model halves the risk you are trying to measure.**
+**A multi-hazard forest agent-based model: drought, windstorm and bark beetle, with owners who decide. Four results, one of which says that a single-stand model halves the risk you are trying to measure, and which is then tested against 39 years of satellite observations of Czech forest.**
 
 Norway spruce (*Picea abies*) in central Europe is exposed to three hazards that are usually modelled separately: drought, which lowers a tree's resin defence; windstorm, which throws trees and creates breeding material; and the European spruce bark beetle (*Ips typographus*), which needs mass attack to overcome a healthy tree and almost none to overcome a weakened one. The hazards are not independent, and the owners who respond to them are not optimisers.
 
@@ -90,6 +90,55 @@ Climatic parameters carry **89%** of the total influence on net present value an
 
 ---
 
+## 6. Tested against 39 years of satellite data
+
+The model's central claim is that a stand is not an island: disturbance spreads between neighbouring parcels, so a single-stand model omits a channel that matters. That is testable without any management data, and it has been tested.
+
+**Data.** The [European Forest Disturbance Atlas v2.1.1](https://doi.org/10.5281/zenodo.13333034) (Viana-Soto & Senf 2024, CC BY 4.0), Landsat-derived annual forest disturbance for Czechia, 1985 to 2023, with per-year agent attribution. Aggregated from 30 m pixels into **4,625 blocks of 3.84 km** covering 3.27 million hectares of forest, giving **175,750 block-years**.
+
+The Czech bark beetle calamity is plainly visible, which is a first check that the data say what they should: the worst years for the wind/bark beetle complex are **2020 at 1.80% of all forest, 2019 at 1.28%, and 2022 at 1.18%**, against a 1985 to 2017 median near 0.2%.
+
+![validation](results/validation.png)
+
+**The test.** For every block and year, does disturbance this year follow disturbance in the **neighbouring** blocks last year? With two-way fixed effects: year effects remove national shocks (a storm year, a hot summer, a timber price), and block effects remove anything persistent about a place (spruce share, elevation, soil, ownership). The coefficient is then identified only from a block being disturbed more than its own long-run average, in a year when the country was not, after its neighbours were disturbed more than theirs.
+
+**The control is what makes it an argument.** Harvest is a human decision. It is spatially organised but it does not spread. If both agents show neighbour carry-over, the result is an artefact of how forests are laid out.
+
+| agent | own block, last year | **neighbours, last year** | neighbour ÷ own | within-R² |
+|---|---|---|---|---|
+| **wind/bark beetle complex** | +0.121 (t = 34.0) | **+0.232 (t = 48.6)** | **1.92** | 0.077 |
+| harvest (control) | +0.023 (t = 8.4) | +0.027 (t = 6.2) | 1.17 | **0.001** |
+
+Three things follow.
+
+1. **The neighbour channel is real and it is larger than the block's own history**, by a factor of 1.92. A model of one stand does not merely lose precision; it omits the dominant term.
+2. **The neighbour coefficient is unchanged by adding block fixed effects**, +0.232 against +0.232 with year effects alone. Persistent local conditions do not explain it, which is what they would have absorbed if they were the cause.
+3. **The control behaves as it should.** Harvest's apparent clustering is almost entirely persistent local conditions: adding block effects drops its own-lag coefficient from +0.118 to +0.023 and its within-R² from 0.018 to 0.001. The natural agent spreads; the human one does not. The neighbour effect is **8.6 times larger** for the natural complex than for harvest.
+
+Moran's I agrees and dates itself correctly: spatial clustering of the natural complex averages 0.383 and **peaks at 0.745 in 2020**, the worst outbreak year, while harvest stays near 0.31 throughout.
+
+### What this does and does not validate
+
+**It supports result 1.** Spread between neighbours is real, specific to the natural agent, and larger than within-block persistence. A single-stand model is missing the bigger channel, which is the thing that made the 115 against 233 m³/ha difference in section 1.
+
+**It supports result 4 indirectly.** If disturbance spreads, one owner's decision changes their neighbours' risk, which is the externality.
+
+**It does not validate result 2.** The atlas merges wind and bark beetle into a single class, so the superadditivity of storm and drought cannot be tested with it. Worth noting why they merged them: the authors could not separate the two spectrally. That the leading European disturbance atlas treats wind and bark beetle as one inseparable complex is consistent with the entanglement the model produces, but consistency is not evidence and I am not counting it as such.
+
+**It does not validate result 3 at all.** Nothing here observes owner behaviour. The behavioural results stand or fall on their own and remain internal to the model.
+
+**Caveats on the statistics.** Standard errors are not clustered in space, so the t-statistics are optimistic; the coefficients are large enough and the control contrast sharp enough that this does not change the conclusion, but the t-values should not be read literally. This is one country. And it is observational: two-way fixed effects is a demanding comparison, not an experiment.
+
+```bash
+python validation/extract_efda.py   # streams the rasters into blocks, about 5 min
+python validation/validate.py       # the regressions and Moran's I
+python validation/figure_validation.py
+```
+
+The raster download (900 MB) is not in the repository; `extract_efda.py` documents the source and the agent codes.
+
+---
+
 ## What this model is, and what it is not
 
 It is a **stylised** model. Parameters sit inside plausibility bands reported for Norway spruce and *Ips typographus* in central European literature, and the baseline was chosen so the system sits in a severe-but-not-total outbreak regime, because a model where doing nothing destroys everything makes every policy look good. That choice was made by a documented sweep over the beetle parameters, not by fitting.
@@ -98,7 +147,7 @@ It is a **stylised** model. Parameters sit inside plausibility bands reported fo
 
 Known limitations, in order of how much they would change the conclusions:
 
-- **No empirical validation.** Nothing here has been confronted with inventory data, salvage records or outbreak maps. The honest next step is a real landscape: Czech or Bavarian outbreak records from 2018 to 2021, with observed salvage behaviour, against which the strategy ordering in section 3 could actually be tested. Until then these are internal results of a model.
+- **The behavioural results are not validated.** Section 6 tests the spatial-spread mechanism against satellite data and it holds, but nothing here observes what owners actually did. The strategy ordering in section 3 is internal to the model. Testing it needs observed salvage behaviour, for example Czech or Bavarian salvage records for 2018 to 2021 matched to ownership, which I do not have.
 - **One species.** Diversification into broadleaves is in the state vector but not in the dynamics, so the model cannot say anything about species mixing as a risk strategy, which is probably the most important real option an owner has.
 - **Crude dispersal.** Beetles move on a row-normalised 8-neighbour grid. Real *Ips typographus* flight is anisotropic, wind-assisted and heavy-tailed, and the sensitivity analysis says dispersal barely matters here, which I would not trust under a realistic kernel.
 - **Fixed behavioural rules.** Owners do not learn, do not observe each other, and do not change type. The externality in section 4 would look different if they did.
@@ -125,5 +174,11 @@ hazardcascade/owners.py      passive, satisficer, risk averse, optimiser
 run_all.py                   experiments 1 to 5
 sensitivity.py               Sobol analysis
 figures.py                   results/summary.png
-tests/                       15 tests
+validation/extract_efda.py   streams the Landsat disturbance atlas into 3.84 km blocks
+validation/validate.py       two-way fixed-effects panel regression and Moran's I
+tests/                       17 tests
 ```
+
+## Data
+
+Viana-Soto, A., & Senf, C. (2024). *European Forest Disturbance Atlas* (v2.1.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.13333034, CC BY 4.0. Described in Viana-Soto & Senf (2025), *Earth System Science Data* 17, 2373. The rasters are not redistributed here.
